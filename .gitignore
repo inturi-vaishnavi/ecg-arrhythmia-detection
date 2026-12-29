@@ -1,0 +1,30 @@
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# Downloaded dataset files
+data/raw/*
+!data/raw/.gitkeep
+
+# Generated model files
+outputs/models/*
+!outputs/models/.gitkeep
+*.h5
+*.keras
+*.pb
+
+# Temporary files
+*.tmp
+*.temp
+*.log
+.DS_Store
+Thumbs.db
