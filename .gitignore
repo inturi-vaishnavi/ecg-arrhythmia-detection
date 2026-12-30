@@ -15,6 +15,10 @@ env/
 data/raw/*
 !data/raw/.gitkeep
 
+# Generated processed datasets
+data/processed/*
+!data/processed/.gitkeep
+
 # Generated model files
 outputs/models/*
 !outputs/models/.gitkeep
