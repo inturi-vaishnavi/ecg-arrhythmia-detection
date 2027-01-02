@@ -32,6 +32,32 @@ from config import (
 from src.data_loader import load_recording
 
 
+def normalize_heartbeat_segments(
+    segments: np.ndarray,
+    epsilon: float = 1e-8,
+) -> np.ndarray:
+    """Standardize each heartbeat independently with a safe near-zero fallback.
+
+    This function is shared by training and inference so both use identical
+    per-heartbeat normalization.
+    """
+    segment_array = np.asarray(segments, dtype=np.float32)
+    if segment_array.ndim == 1:
+        segment_array = segment_array[np.newaxis, :]
+    if segment_array.ndim != 2:
+        raise ValueError("Heartbeat normalization expects a 2D segment array")
+
+    mean = segment_array.mean(axis=1, keepdims=True)
+    standard_deviation = segment_array.std(axis=1, keepdims=True)
+    safe_standard_deviation = np.where(
+        standard_deviation > epsilon,
+        standard_deviation,
+        1.0,
+    )
+    normalized = (segment_array - mean) / safe_standard_deviation
+    return normalized.astype(np.float32, copy=False)
+
+
 def symbol_to_aami_mapping() -> dict[str, str]:
     """Create a single-symbol-to-AAMI mapping from the configured groups."""
     mapping: dict[str, str] = {}

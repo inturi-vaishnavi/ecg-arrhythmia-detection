@@ -1,0 +1,185 @@
+{
+  "test_set_used": false,
+  "model_path": "C:\\Users\\intur\\OneDrive\\Desktop\\Projects\\ecg-arrhythmia-detection\\outputs\\models\\ecg_1d_cnn.keras",
+  "dataset_path": "C:\\Users\\intur\\OneDrive\\Desktop\\Projects\\ecg-arrhythmia-detection\\data\\processed\\mitdb_aami.npz",
+  "validation_shape": [
+    10269,
+    217
+  ],
+  "validation_label_shape": [
+    10269
+  ],
+  "validation_accuracy": 0.23790047716428084,
+  "per_class": {
+    "N": {
+      "precision": 0.9756326148078726,
+      "recall": 0.22041075587550285,
+      "f1": 0.35958549222797925,
+      "support": 9446,
+      "predicted_count": 2134
+    },
+    "S": {
+      "precision": 0.015391014975041598,
+      "recall": 0.6529411764705882,
+      "f1": 0.030073150907613113,
+      "support": 170,
+      "predicted_count": 7212
+    },
+    "V": {
+      "precision": 0.8928571428571429,
+      "recall": 0.39184952978056425,
+      "f1": 0.5446623093681917,
+      "support": 638,
+      "predicted_count": 280
+    },
+    "F": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 15,
+      "predicted_count": 563
+    },
+    "Q": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 0,
+      "predicted_count": 80
+    }
+  },
+  "macro_precision": 0.3767761545280114,
+  "macro_recall": 0.2530402924253311,
+  "macro_f1": 0.1868641905007568,
+  "confusion_matrix": [
+    [
+      2082,
+      6844,
+      20,
+      427,
+      73
+    ],
+    [
+      22,
+      111,
+      0,
+      37,
+      0
+    ],
+    [
+      27,
+      256,
+      250,
+      99,
+      6
+    ],
+    [
+      3,
+      1,
+      10,
+      0,
+      1
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  ],
+  "true_class_distribution": {
+    "N": 9446,
+    "S": 170,
+    "V": 638,
+    "F": 15,
+    "Q": 0
+  },
+  "predicted_class_distribution": {
+    "N": 2134,
+    "S": 7212,
+    "V": 280,
+    "F": 563,
+    "Q": 80
+  },
+  "probability_summary": {
+    "minimum_max_probability": 0.2371680736541748,
+    "maximum_max_probability": 0.9885352253913879,
+    "mean_max_probability": 0.46285468339920044
+  },
+  "preprocessing_checks": {
+    "input_shape": [
+      10269,
+      217
+    ],
+    "finite_values": true,
+    "labels_valid": true,
+    "normalized_per_segment": false,
+    "normalization_status": "No per-record or per-segment normalization is applied.",
+    "class_index": {
+      "N": 0,
+      "S": 1,
+      "V": 2,
+      "F": 3,
+      "Q": 4
+    }
+  },
+  "data_statistics": {
+    "training": {
+      "global_mean": 0.015221938490867615,
+      "global_std": 0.404082715511322,
+      "global_min": -3.570739507675171,
+      "global_max": 4.052187919616699,
+      "per_segment_mean_std": 0.04408561810851097,
+      "per_segment_std_mean": 0.36562082171440125
+    },
+    "validation": {
+      "global_mean": 0.01221916638314724,
+      "global_std": 0.3546052575111389,
+      "global_min": -2.8872756958007812,
+      "global_max": 2.7950141429901123,
+      "per_segment_mean_std": 0.026311203837394714,
+      "per_segment_std_mean": 0.34134164452552795
+    }
+  },
+  "class_weight_diagnostics": {
+    "formula": "len(training_labels) / (number_of_classes * class_count)",
+    "training_class_counts": {
+      "0": 36406,
+      "1": 774,
+      "2": 3150,
+      "3": 399,
+      "4": 8
+    },
+    "q_weight": 1018.425,
+    "q_weight_is_extreme": true,
+    "q_training_count": 8,
+    "q_validation_count": 0,
+    "effect": "The inverse-frequency weight makes the 8 training Q samples approximately 1018x as influential as an equal-sized mean class contribution, while validation contains no Q samples."
+  },
+  "diagnosis": {
+    "primary_problem": "Extreme class weighting and severe class imbalance destabilize validation decisions.",
+    "overfitting": "Moderate/clear: training accuracy rose to about 52.3%, while the best validation accuracy was about 23.8% and validation loss was unstable.",
+    "underfitting": "Possible: the model did not learn robust validation discrimination within 12 epochs, but validation instability is dominated by class imbalance.",
+    "class_imbalance": "Confirmed: 36,406 N, 774 S, 3,150 V, 399 F and 8 Q training samples, with validation containing no Q samples.",
+    "normalization": "A preprocessing consistency issue is present: saved heartbeat segments have no per-record/per-segment normalization.",
+    "label_encoding": "No label-encoding inconsistency was found; class indices 0-4 match N/S/V/F/Q and saved validation labels are valid."
+  },
+  "smallest_justified_next_run": [
+    "Use bounded class weights or effective-number weights instead of plain inverse-frequency weights.",
+    "Apply a fixed per-record or per-split amplitude normalization before segmentation or model input.",
+    "Exclude Q from ordinary macro-averaged claims and evaluate it separately only when validation Q support exists.",
+    "Use a deterministic validation recording that contains Q samples, or add a recording-level validation strategy before claiming Q learning.",
+    "Keep the patient-level DS1/DS2 split unchanged and retain EarlyStopping/ReduceLROnPlateau.",
+    "Use macro-F1 and per-class recall, not accuracy alone, for model selection."
+  ],
+  "training_history_check": {
+    "epochs": 12,
+    "best_validation_loss_epoch": 4,
+    "best_validation_accuracy_epoch": 4
+  },
+  "diagnostic_plots": [
+    "C:\\Users\\intur\\OneDrive\\Desktop\\Projects\\ecg-arrhythmia-detection\\outputs\\plots\\validation_confusion_matrix.png",
+    "C:\\Users\\intur\\OneDrive\\Desktop\\Projects\\ecg-arrhythmia-detection\\outputs\\plots\\validation_true_predicted_distribution.png",
+    "C:\\Users\\intur\\OneDrive\\Desktop\\Projects\\ecg-arrhythmia-detection\\outputs\\plots\\training_validation_diagnostics.png"
+  ]
+}
