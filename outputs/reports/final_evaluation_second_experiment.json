@@ -1,0 +1,134 @@
+{
+  "evaluation": "final_test_evaluation",
+  "selected_model": "C:\\Users\\intur\\OneDrive\\Desktop\\Projects\\ecg-arrhythmia-detection\\outputs\\models\\ecg_1d_cnn_second_experiment.keras",
+  "model_load_verified": true,
+  "dataset_path": "C:\\Users\\intur\\OneDrive\\Desktop\\Projects\\ecg-arrhythmia-detection\\data\\processed\\mitdb_aami.npz",
+  "test_set_used_only_for_final_evaluation": true,
+  "test_set_used_during_training_or_selection": false,
+  "normalization": {
+    "method": "per-heartbeat z-score",
+    "formula": "(segment - segment_mean) / segment_std",
+    "near_zero_std_epsilon": 1e-08,
+    "near_zero_std_fallback": "divide by 1.0",
+    "source": "src.preprocessing.normalize_heartbeat_segments"
+  },
+  "test_shape": [
+    49694,
+    217
+  ],
+  "test_label_shape": [
+    49694
+  ],
+  "class_names": [
+    "N",
+    "S",
+    "V",
+    "F",
+    "Q"
+  ],
+  "class_index": {
+    "N": 0,
+    "S": 1,
+    "V": 2,
+    "F": 3,
+    "Q": 4
+  },
+  "overall_accuracy": 0.8708093532418401,
+  "macro_precision": 0.32004221075875483,
+  "macro_recall": 0.3445888522891238,
+  "macro_f1": 0.33102426161125853,
+  "weighted_precision": 0.8748339017344122,
+  "weighted_recall": 0.8708093532418401,
+  "weighted_f1": 0.8723650848239487,
+  "per_class": {
+    "N": {
+      "precision": 0.935177321244118,
+      "recall": 0.9208670494100628,
+      "f1": 0.9279670185748289,
+      "support": 44242,
+      "predicted_count": 43565
+    },
+    "S": {
+      "precision": 0.03002729754322111,
+      "recall": 0.03592814371257485,
+      "f1": 0.03271375464684015,
+      "support": 1837,
+      "predicted_count": 2198
+    },
+    "V": {
+      "precision": 0.635006435006435,
+      "recall": 0.7661490683229814,
+      "f1": 0.6944405348346235,
+      "support": 3220,
+      "predicted_count": 3885
+    },
+    "F": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 388,
+      "predicted_count": 46
+    },
+    "Q": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 7,
+      "predicted_count": 0
+    }
+  },
+  "confusion_matrix": [
+    [
+      40741,
+      2102,
+      1359,
+      40,
+      0
+    ],
+    [
+      1738,
+      66,
+      27,
+      6,
+      0
+    ],
+    [
+      724,
+      29,
+      2467,
+      0,
+      0
+    ],
+    [
+      360,
+      1,
+      27,
+      0,
+      0
+    ],
+    [
+      2,
+      0,
+      5,
+      0,
+      0
+    ]
+  ],
+  "comparison_with_second_experiment_validation": {
+    "validation_accuracy": 0.8755477651183172,
+    "test_accuracy": 0.8708093532418401,
+    "validation_macro_precision": 0.39929537557950096,
+    "test_macro_precision": 0.32004221075875483,
+    "validation_macro_recall": 0.33312276047288647,
+    "test_macro_recall": 0.3445888522891238,
+    "validation_macro_f1": 0.33874728064725246,
+    "test_macro_f1": 0.33102426161125853
+  },
+  "limitations": [
+    "F has very limited test support and cannot support strong conclusions.",
+    "Q has only 7 test samples, and no validation Q support exists.",
+    "No test-set results were used to tune the model or class weights."
+  ],
+  "confusion_matrix_plot": "C:\\Users\\intur\\OneDrive\\Desktop\\Projects\\ecg-arrhythmia-detection\\outputs\\plots\\final_confusion_matrix_second_experiment.png",
+  "classification_report": "C:\\Users\\intur\\OneDrive\\Desktop\\Projects\\ecg-arrhythmia-detection\\outputs\\reports\\final_classification_report_second_experiment.txt"
+}

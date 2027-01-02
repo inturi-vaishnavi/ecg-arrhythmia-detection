@@ -16,7 +16,6 @@ import tensorflow as tf
 from tensorflow import keras
 from sklearn.metrics import (
     confusion_matrix,
-    f1_score,
     precision_recall_fscore_support,
 )
 
